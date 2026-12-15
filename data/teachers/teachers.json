@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "fullName": "Ирина Ковальчук",
+    "subjectId": 1
+  },
+  {
+    "id": 2,
+    "fullName": "Алексей Жук",
+    "subjectId": 2
+  },
+  {
+    "id": 3,
+    "fullName": "Ольга Лукашевич",
+    "subjectId": 3
+  },
+  {
+    "id": 4,
+    "fullName": "Анна Бондарь",
+    "subjectId": 4
+  },
+  {
+    "id": 5,
+    "fullName": "Сергей Ковалёв",
+    "subjectId": 5
+  }
+]

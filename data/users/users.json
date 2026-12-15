@@ -1,0 +1,457 @@
+[
+  {
+    "id": 1,
+    "login": "teacher1",
+    "fullName": "Ирина Ковальчук",
+    "role": "teacher",
+    "teacherId": 1
+  },
+  {
+    "id": 2,
+    "login": "teacher2",
+    "fullName": "Алексей Жук",
+    "role": "teacher",
+    "teacherId": 2
+  },
+  {
+    "id": 3,
+    "login": "teacher3",
+    "fullName": "Ольга Лукашевич",
+    "role": "teacher",
+    "teacherId": 3
+  },
+  {
+    "id": 4,
+    "login": "teacher4",
+    "fullName": "Анна Бондарь",
+    "role": "teacher",
+    "teacherId": 4
+  },
+  {
+    "id": 5,
+    "login": "teacher5",
+    "fullName": "Сергей Ковалёв",
+    "role": "teacher",
+    "teacherId": 5
+  },
+  {
+    "id": 6,
+    "login": "student1",
+    "fullName": "Сидоров Александр",
+    "role": "student",
+    "studentId": 1
+  },
+  {
+    "id": 7,
+    "login": "student2",
+    "fullName": "Бондарь Арсений",
+    "role": "student",
+    "studentId": 2
+  },
+  {
+    "id": 8,
+    "login": "student3",
+    "fullName": "Ковалёв Максим",
+    "role": "student",
+    "studentId": 3
+  },
+  {
+    "id": 9,
+    "login": "student4",
+    "fullName": "Сидоров Денис",
+    "role": "student",
+    "studentId": 4
+  },
+  {
+    "id": 10,
+    "login": "student5",
+    "fullName": "Савицкий Денис",
+    "role": "student",
+    "studentId": 5
+  },
+  {
+    "id": 11,
+    "login": "student6",
+    "fullName": "Сидоров Кирилл",
+    "role": "student",
+    "studentId": 6
+  },
+  {
+    "id": 12,
+    "login": "student7",
+    "fullName": "Бондарь Матвей",
+    "role": "student",
+    "studentId": 7
+  },
+  {
+    "id": 13,
+    "login": "student8",
+    "fullName": "Сидоров Максим",
+    "role": "student",
+    "studentId": 8
+  },
+  {
+    "id": 14,
+    "login": "student9",
+    "fullName": "Бондарь Денис",
+    "role": "student",
+    "studentId": 9
+  },
+  {
+    "id": 15,
+    "login": "student10",
+    "fullName": "Иванов Иван",
+    "role": "student",
+    "studentId": 10
+  },
+  {
+    "id": 16,
+    "login": "student11",
+    "fullName": "Бондарь Матвей",
+    "role": "student",
+    "studentId": 11
+  },
+  {
+    "id": 17,
+    "login": "student12",
+    "fullName": "Савицкий Андрей",
+    "role": "student",
+    "studentId": 12
+  },
+  {
+    "id": 18,
+    "login": "student13",
+    "fullName": "Морозов Иван",
+    "role": "student",
+    "studentId": 13
+  },
+  {
+    "id": 19,
+    "login": "student14",
+    "fullName": "Иванов Матвей",
+    "role": "student",
+    "studentId": 14
+  },
+  {
+    "id": 20,
+    "login": "student15",
+    "fullName": "Ковалёв Кирилл",
+    "role": "student",
+    "studentId": 15
+  },
+  {
+    "id": 21,
+    "login": "student16",
+    "fullName": "Ковалёв Кирилл",
+    "role": "student",
+    "studentId": 16
+  },
+  {
+    "id": 22,
+    "login": "student17",
+    "fullName": "Морозов Кирилл",
+    "role": "student",
+    "studentId": 17
+  },
+  {
+    "id": 23,
+    "login": "student18",
+    "fullName": "Савицкий Максим",
+    "role": "student",
+    "studentId": 18
+  },
+  {
+    "id": 24,
+    "login": "student19",
+    "fullName": "Ковалёв Максим",
+    "role": "student",
+    "studentId": 19
+  },
+  {
+    "id": 25,
+    "login": "student20",
+    "fullName": "Карпович Денис",
+    "role": "student",
+    "studentId": 20
+  },
+  {
+    "id": 26,
+    "login": "student21",
+    "fullName": "Морозов Иван",
+    "role": "student",
+    "studentId": 21
+  },
+  {
+    "id": 27,
+    "login": "student22",
+    "fullName": "Сидоров Иван",
+    "role": "student",
+    "studentId": 22
+  },
+  {
+    "id": 28,
+    "login": "student23",
+    "fullName": "Сидоров Александр",
+    "role": "student",
+    "studentId": 23
+  },
+  {
+    "id": 29,
+    "login": "student24",
+    "fullName": "Карпович Кирилл",
+    "role": "student",
+    "studentId": 24
+  },
+  {
+    "id": 30,
+    "login": "student25",
+    "fullName": "Сидоров Максим",
+    "role": "student",
+    "studentId": 25
+  },
+  {
+    "id": 31,
+    "login": "student26",
+    "fullName": "Савицкий Максим",
+    "role": "student",
+    "studentId": 26
+  },
+  {
+    "id": 32,
+    "login": "student27",
+    "fullName": "Петров Иван",
+    "role": "student",
+    "studentId": 27
+  },
+  {
+    "id": 33,
+    "login": "student28",
+    "fullName": "Сидоров Матвей",
+    "role": "student",
+    "studentId": 28
+  },
+  {
+    "id": 34,
+    "login": "student29",
+    "fullName": "Сидоров Кирилл",
+    "role": "student",
+    "studentId": 29
+  },
+  {
+    "id": 35,
+    "login": "student30",
+    "fullName": "Карпович Александр",
+    "role": "student",
+    "studentId": 30
+  },
+  {
+    "id": 36,
+    "login": "student31",
+    "fullName": "Морозов Денис",
+    "role": "student",
+    "studentId": 31
+  },
+  {
+    "id": 37,
+    "login": "student32",
+    "fullName": "Савицкий Андрей",
+    "role": "student",
+    "studentId": 32
+  },
+  {
+    "id": 38,
+    "login": "student33",
+    "fullName": "Петров Арсений",
+    "role": "student",
+    "studentId": 33
+  },
+  {
+    "id": 39,
+    "login": "student34",
+    "fullName": "Бондарь Кирилл",
+    "role": "student",
+    "studentId": 34
+  },
+  {
+    "id": 40,
+    "login": "student35",
+    "fullName": "Бондарь Александр",
+    "role": "student",
+    "studentId": 35
+  },
+  {
+    "id": 41,
+    "login": "student36",
+    "fullName": "Бондарь Александр",
+    "role": "student",
+    "studentId": 36
+  },
+  {
+    "id": 42,
+    "login": "student37",
+    "fullName": "Бондарь Иван",
+    "role": "student",
+    "studentId": 37
+  },
+  {
+    "id": 43,
+    "login": "student38",
+    "fullName": "Сидоров Кирилл",
+    "role": "student",
+    "studentId": 38
+  },
+  {
+    "id": 44,
+    "login": "student39",
+    "fullName": "Карпович Кирилл",
+    "role": "student",
+    "studentId": 39
+  },
+  {
+    "id": 45,
+    "login": "student40",
+    "fullName": "Савицкий Максим",
+    "role": "student",
+    "studentId": 40
+  },
+  {
+    "id": 46,
+    "login": "student41",
+    "fullName": "Морозов Андрей",
+    "role": "student",
+    "studentId": 41
+  },
+  {
+    "id": 47,
+    "login": "student42",
+    "fullName": "Петров Александр",
+    "role": "student",
+    "studentId": 42
+  },
+  {
+    "id": 48,
+    "login": "student43",
+    "fullName": "Бондарь Матвей",
+    "role": "student",
+    "studentId": 43
+  },
+  {
+    "id": 49,
+    "login": "student44",
+    "fullName": "Морозов Денис",
+    "role": "student",
+    "studentId": 44
+  },
+  {
+    "id": 50,
+    "login": "student45",
+    "fullName": "Савицкий Матвей",
+    "role": "student",
+    "studentId": 45
+  },
+  {
+    "id": 51,
+    "login": "student46",
+    "fullName": "Морозов Матвей",
+    "role": "student",
+    "studentId": 46
+  },
+  {
+    "id": 52,
+    "login": "student47",
+    "fullName": "Бондарь Иван",
+    "role": "student",
+    "studentId": 47
+  },
+  {
+    "id": 53,
+    "login": "student48",
+    "fullName": "Сидоров Денис",
+    "role": "student",
+    "studentId": 48
+  },
+  {
+    "id": 54,
+    "login": "student49",
+    "fullName": "Ковалёв Андрей",
+    "role": "student",
+    "studentId": 49
+  },
+  {
+    "id": 55,
+    "login": "student50",
+    "fullName": "Карпович Максим",
+    "role": "student",
+    "studentId": 50
+  },
+  {
+    "id": 56,
+    "login": "student51",
+    "fullName": "Морозов Андрей",
+    "role": "student",
+    "studentId": 51
+  },
+  {
+    "id": 57,
+    "login": "student52",
+    "fullName": "Савицкий Кирилл",
+    "role": "student",
+    "studentId": 52
+  },
+  {
+    "id": 58,
+    "login": "student53",
+    "fullName": "Савицкий Кирилл",
+    "role": "student",
+    "studentId": 53
+  },
+  {
+    "id": 59,
+    "login": "student54",
+    "fullName": "Петров Арсений",
+    "role": "student",
+    "studentId": 54
+  },
+  {
+    "id": 60,
+    "login": "student55",
+    "fullName": "Бондарь Максим",
+    "role": "student",
+    "studentId": 55
+  },
+  {
+    "id": 61,
+    "login": "student56",
+    "fullName": "Морозов Иван",
+    "role": "student",
+    "studentId": 56
+  },
+  {
+    "id": 62,
+    "login": "student57",
+    "fullName": "Морозов Иван",
+    "role": "student",
+    "studentId": 57
+  },
+  {
+    "id": 63,
+    "login": "student58",
+    "fullName": "Сидоров Матвей",
+    "role": "student",
+    "studentId": 58
+  },
+  {
+    "id": 64,
+    "login": "student59",
+    "fullName": "Петров Денис",
+    "role": "student",
+    "studentId": 59
+  },
+  {
+    "id": 65,
+    "login": "student60",
+    "fullName": "Карпович Андрей",
+    "role": "student",
+    "studentId": 60
+  }
+]

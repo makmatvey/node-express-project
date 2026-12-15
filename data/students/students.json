@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "fullName": "Сидоров Александр",
+    "classId": 1
+  },
+  {
+    "id": 2,
+    "fullName": "Бондарь Арсений",
+    "classId": 2
+  },
+  {
+    "id": 3,
+    "fullName": "Ковалёв Максим",
+    "classId": 3
+  },
+  {
+    "id": 4,
+    "fullName": "Сидоров Денис",
+    "classId": 1
+  },
+  {
+    "id": 5,
+    "fullName": "Савицкий Денис",
+    "classId": 2
+  },
+  {
+    "id": 6,
+    "fullName": "Сидоров Кирилл",
+    "classId": 3
+  },
+  {
+    "id": 7,
+    "fullName": "Бондарь Матвей",
+    "classId": 1
+  },
+  {
+    "id": 8,
+    "fullName": "Сидоров Максим",
+    "classId": 2
+  },
+  {
+    "id": 9,
+    "fullName": "Бондарь Денис",
+    "classId": 3
+  },
+  {
+    "id": 10,
+    "fullName": "Иванов Иван",
+    "classId": 1
+  },
+  {
+    "id": 11,
+    "fullName": "Бондарь Матвей",
+    "classId": 2
+  },
+  {
+    "id": 12,
+    "fullName": "Савицкий Андрей",
+    "classId": 3
+  },
+  {
+    "id": 13,
+    "fullName": "Морозов Иван",
+    "classId": 1
+  },
+  {
+    "id": 14,
+    "fullName": "Иванов Матвей",
+    "classId": 2
+  },
+  {
+    "id": 15,
+    "fullName": "Ковалёв Кирилл",
+    "classId": 3
+  },
+  {
+    "id": 16,
+    "fullName": "Ковалёв Кирилл",
+    "classId": 1
+  },
+  {
+    "id": 17,
+    "fullName": "Морозов Кирилл",
+    "classId": 2
+  },
+  {
+    "id": 18,
+    "fullName": "Савицкий Максим",
+    "classId": 3
+  },
+  {
+    "id": 19,
+    "fullName": "Ковалёв Максим",
+    "classId": 1
+  },
+  {
+    "id": 20,
+    "fullName": "Карпович Денис",
+    "classId": 2
+  },
+  {
+    "id": 21,
+    "fullName": "Морозов Иван",
+    "classId": 3
+  },
+  {
+    "id": 22,
+    "fullName": "Сидоров Иван",
+    "classId": 1
+  },
+  {
+    "id": 23,
+    "fullName": "Сидоров Александр",
+    "classId": 2
+  },
+  {
+    "id": 24,
+    "fullName": "Карпович Кирилл",
+    "classId": 3
+  },
+  {
+    "id": 25,
+    "fullName": "Сидоров Максим",
+    "classId": 1
+  },
+  {
+    "id": 26,
+    "fullName": "Савицкий Максим",
+    "classId": 2
+  },
+  {
+    "id": 27,
+    "fullName": "Петров Иван",
+    "classId": 3
+  },
+  {
+    "id": 28,
+    "fullName": "Сидоров Матвей",
+    "classId": 1
+  },
+  {
+    "id": 29,
+    "fullName": "Сидоров Кирилл",
+    "classId": 2
+  },
+  {
+    "id": 30,
+    "fullName": "Карпович Александр",
+    "classId": 3
+  },
+  {
+    "id": 31,
+    "fullName": "Морозов Денис",
+    "classId": 1
+  },
+  {
+    "id": 32,
+    "fullName": "Савицкий Андрей",
+    "classId": 2
+  },
+  {
+    "id": 33,
+    "fullName": "Петров Арсений",
+    "classId": 3
+  },
+  {
+    "id": 34,
+    "fullName": "Бондарь Кирилл",
+    "classId": 1
+  },
+  {
+    "id": 35,
+    "fullName": "Бондарь Александр",
+    "classId": 2
+  },
+  {
+    "id": 36,
+    "fullName": "Бондарь Александр",
+    "classId": 3
+  },
+  {
+    "id": 37,
+    "fullName": "Бондарь Иван",
+    "classId": 1
+  },
+  {
+    "id": 38,
+    "fullName": "Сидоров Кирилл",
+    "classId": 2
+  },
+  {
+    "id": 39,
+    "fullName": "Карпович Кирилл",
+    "classId": 3
+  },
+  {
+    "id": 40,
+    "fullName": "Савицкий Максим",
+    "classId": 1
+  },
+  {
+    "id": 41,
+    "fullName": "Морозов Андрей",
+    "classId": 2
+  },
+  {
+    "id": 42,
+    "fullName": "Петров Александр",
+    "classId": 3
+  },
+  {
+    "id": 43,
+    "fullName": "Бондарь Матвей",
+    "classId": 1
+  },
+  {
+    "id": 44,
+    "fullName": "Морозов Денис",
+    "classId": 2
+  },
+  {
+    "id": 45,
+    "fullName": "Савицкий Матвей",
+    "classId": 3
+  },
+  {
+    "id": 46,
+    "fullName": "Морозов Матвей",
+    "classId": 1
+  },
+  {
+    "id": 47,
+    "fullName": "Бондарь Иван",
+    "classId": 2
+  },
+  {
+    "id": 48,
+    "fullName": "Сидоров Денис",
+    "classId": 3
+  },
+  {
+    "id": 49,
+    "fullName": "Ковалёв Андрей",
+    "classId": 1
+  },
+  {
+    "id": 50,
+    "fullName": "Карпович Максим",
+    "classId": 2
+  },
+  {
+    "id": 51,
+    "fullName": "Морозов Андрей",
+    "classId": 3
+  },
+  {
+    "id": 52,
+    "fullName": "Савицкий Кирилл",
+    "classId": 1
+  },
+  {
+    "id": 53,
+    "fullName": "Савицкий Кирилл",
+    "classId": 2
+  },
+  {
+    "id": 54,
+    "fullName": "Петров Арсений",
+    "classId": 3
+  },
+  {
+    "id": 55,
+    "fullName": "Бондарь Максим",
+    "classId": 1
+  },
+  {
+    "id": 56,
+    "fullName": "Морозов Иван",
+    "classId": 2
+  },
+  {
+    "id": 57,
+    "fullName": "Морозов Иван",
+    "classId": 3
+  },
+  {
+    "id": 58,
+    "fullName": "Сидоров Матвей",
+    "classId": 1
+  },
+  {
+    "id": 59,
+    "fullName": "Петров Денис",
+    "classId": 2
+  },
+  {
+    "id": 60,
+    "fullName": "Карпович Андрей",
+    "classId": 3
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "title": "Материал: Логарифмические уравнения",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 1,
+    "topicId": 1,
+    "teacherId": 1,
+    "classId": 1,
+    "url": ""
+  },
+  {
+    "id": 2,
+    "title": "Материал: Треугольники",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 2,
+    "topicId": 2,
+    "teacherId": 2,
+    "classId": 2,
+    "url": ""
+  },
+  {
+    "id": 3,
+    "title": "Материал: Механические волны",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 3,
+    "topicId": 3,
+    "teacherId": 3,
+    "classId": 3,
+    "url": ""
+  },
+  {
+    "id": 4,
+    "title": "Материал: Cinema",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 4,
+    "topicId": 4,
+    "teacherId": 4,
+    "classId": 1,
+    "url": ""
+  },
+  {
+    "id": 5,
+    "title": "Материал: Алгоритмы",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 5,
+    "topicId": 5,
+    "teacherId": 5,
+    "classId": 2,
+    "url": ""
+  },
+  {
+    "id": 6,
+    "title": "Материал: Квадратные уравнения",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 1,
+    "topicId": 6,
+    "teacherId": 1,
+    "classId": 3,
+    "url": ""
+  },
+  {
+    "id": 7,
+    "title": "Материал: Площади фигур",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 2,
+    "topicId": 7,
+    "teacherId": 2,
+    "classId": 1,
+    "url": ""
+  },
+  {
+    "id": 8,
+    "title": "Материал: Электрический ток",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 3,
+    "topicId": 8,
+    "teacherId": 3,
+    "classId": 2,
+    "url": ""
+  },
+  {
+    "id": 9,
+    "title": "Материал: Travel",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 4,
+    "topicId": 9,
+    "teacherId": 4,
+    "classId": 3,
+    "url": ""
+  },
+  {
+    "id": 10,
+    "title": "Материал: Массивы",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 5,
+    "topicId": 10,
+    "teacherId": 5,
+    "classId": 1,
+    "url": ""
+  },
+  {
+    "id": 11,
+    "title": "Материал: Линейные уравнения",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 1,
+    "topicId": 11,
+    "teacherId": 1,
+    "classId": 2,
+    "url": ""
+  },
+  {
+    "id": 12,
+    "title": "Материал: Многогранники",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 2,
+    "topicId": 12,
+    "teacherId": 2,
+    "classId": 3,
+    "url": ""
+  },
+  {
+    "id": 13,
+    "title": "Материал: Законы Ньютона",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 3,
+    "topicId": 13,
+    "teacherId": 3,
+    "classId": 1,
+    "url": ""
+  },
+  {
+    "id": 14,
+    "title": "Материал: Education",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 4,
+    "topicId": 14,
+    "teacherId": 4,
+    "classId": 2,
+    "url": ""
+  },
+  {
+    "id": 15,
+    "title": "Материал: Функции",
+    "description": "Определения, примеры и вопросы для самопроверки.",
+    "type": "notes",
+    "subjectId": 5,
+    "topicId": 15,
+    "teacherId": 5,
+    "classId": 3,
+    "url": ""
+  }
+]

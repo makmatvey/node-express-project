@@ -1,4 +1,13 @@
 {
+  "name": "node-express-project",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "express": "^5.3.0"
   }

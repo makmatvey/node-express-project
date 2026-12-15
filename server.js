@@ -2,11 +2,14 @@ const express = require("express");
 const app = express();
 
 const { PORT, publicPath } = require("./config/config");
-const { error } = require("node:console");
 
 app.use(function (request, response, next) {
   console.log(request.method, request.url);
   next();
+});
+
+app.get("/health", (request, response) => {
+  response.json({ ok: true });
 });
 
 app.use(express.static(publicPath));
@@ -19,6 +22,6 @@ app.use(function (request, response) {
   });
 });
 
-app.listen(PORT, function () {
-  console.log(`http://localhost:${PORT}`);
+const server = app.listen(PORT, function () {
+  console.log(`http://localhost:${server.address().port}`);
 });

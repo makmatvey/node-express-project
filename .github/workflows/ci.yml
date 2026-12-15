@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install
+        uses: actions/checkout@v4
+
+      - name: Download Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Download dependencies
+        run: npm ci
+
+      - name: Smoke test
+        run: |
+          node server.js &
+          SERVER_PID=$!
+          sleep 3
+          kill -0 $SERVER_PID
+          kill $SERVER_PID

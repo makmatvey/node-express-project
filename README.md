@@ -2,7 +2,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-CommonJS-F7DF1E?logo=javascript&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-CommonJS-F7DF1E?logo=javascript&logoColor=F7DF1E)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
@@ -106,33 +106,6 @@ npm start
 
 **Приложение:** [http://localhost:3000](http://localhost:3000).
 
-### Настройка порта
-
-По умолчанию используется `3000`. Другой порт можно задать через переменную окружения `PORT`.
-
-```powershell
-# PowerShell
-$env:PORT = "4000"
-npm start
-```
-
-```sh
-# Linux / macOS
-PORT=4000 npm start
-```
-
-## 🔌 HTTP-маршруты
-
-| Метод | Путь | Ответ |
-| --- | --- | --- |
-| `GET` | `/health` | `200`, JSON: `{"ok":true}` |
-| `GET` | `/` | Главная страница ученика |
-| `GET` | `/html/*.html` | Статические HTML-страницы |
-| `GET` | `/css/*`, `/assets/*` | Стили и иллюстрации |
-| Любой | Неизвестный маршрут | `404` с JSON-описанием ошибки |
-
-REST API для учебных сущностей ещё предстоит подключить. Пока страницы доступны по адресам с расширением `.html`.
-
 ## 🧪 Проверка приложения
 
 ```sh
@@ -175,13 +148,3 @@ Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) запускае
 Адрес публикации: `ghcr.io/makmatvey/node-express-project:latest`.
 
 Для публикации используется встроенный `GITHUB_TOKEN` с правом `packages: write`; репозиторий должен разрешать создание пакетов. Pull request и ручной запуск образ не публикуют. Автоматический деплой на сервер пока не настроен.
-
-## 🗺 Планы развития
-
-- [x] Подготовить макеты кабинетов ученика и учителя.
-- [x] Организовать модули данных и JSON-хранилища.
-- [x] Добавить HTTP smoke test, Docker и workflow CI/CD.
-- [ ] Подключить модули данных к REST API.
-- [ ] Связать формы и страницы с сервером.
-- [ ] Реализовать авторизацию и разграничение ролей.
-- [ ] Подключить выполнение квизов и расчёт аналитики.

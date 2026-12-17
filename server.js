@@ -8,6 +8,7 @@ app.use(function (request, response, next) {
   next();
 });
 
+// проверка для ci/cd
 app.get("/health", (request, response) => {
   response.json({ ok: true });
 });

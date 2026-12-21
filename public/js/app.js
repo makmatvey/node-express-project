@@ -1,4 +1,3 @@
-// Общие функции для страниц. Формы и таблицы находятся в HTML.
 let schoolClasses = [];
 let schoolSubjects = [];
 let schoolTeachers = [];
@@ -79,7 +78,6 @@ function fillSelect(id, items, all) {
 async function loadFilters() {
   if (filtersLoaded) return;
 
-  // Это справочники для подписей и выпадающих списков, а не все данные проекта.
   schoolClasses = (await getJSON("/class")).items;
   schoolSubjects = (await getJSON("/subject")).items;
   schoolTeachers = (await getJSON("/teacher")).items;

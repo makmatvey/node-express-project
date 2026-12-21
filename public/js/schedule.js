@@ -54,7 +54,6 @@ if (document.querySelector("#diaryList")) {
       params.set("sortBy", "date");
       const lessons = await getJSON("/lesson?" + params);
       const grades = await getJSON("/grade?" + getGradeParams());
-      // Здесь нужны задания к урокам, поэтому не фильтруем их по сроку сдачи.
       params.delete("from");
       params.delete("to");
       const homework = await getJSON("/homework?" + params);

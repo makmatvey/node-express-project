@@ -146,7 +146,6 @@ function getSortedAttendance(field = "id", order = "asc", limit) {
 function searchAttendance(filters = {}) {
   let result = getSortedAttendance(filters.sortBy, filters.order);
 
-  // Для фильтров журнала используем данные связанных уроков.
   if (filters.classId || filters.subjectId || filters.teacherId || filters.from || filters.to) {
     let lessons = getAllLessons();
     if (filters.classId) lessons = lessons.filter((item) => item.classId === Number(filters.classId));

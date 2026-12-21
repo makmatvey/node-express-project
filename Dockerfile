@@ -1,4 +1,3 @@
-# Dockerfile чисто для меня, учусь писать CI/CD и докерфайлы
 
 FROM node:24-alpine
 

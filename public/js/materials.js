@@ -62,7 +62,6 @@ if (document.querySelector("#materialDetail")) {
           document.querySelector("#missingLink").hidden = true;
         }
       } catch {
-        // Если ссылки нет, оставляем текстовое сообщение.
       }
       finishLoading(1);
     } catch (error) {

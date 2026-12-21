@@ -1,5 +1,4 @@
 function checkBodyAndQuery(request, response, next) {
-  // В query ожидаем обычные строки, без массивов и объектов.
   for (const key in request.query) {
     if (typeof request.query[key] !== "string") {
       response.status(400).json({

@@ -141,7 +141,6 @@ function getSortedGrades(field = "id", order = "asc", limit) {
 function searchGrades(filters = {}) {
   let result = getSortedGrades(filters.sortBy, filters.order);
 
-  // Класс, предмет и учителя узнаём по уроку, к которому относится оценка.
   if (filters.classId || filters.subjectId || filters.teacherId) {
     let lessons = getAllLessons();
     if (filters.classId) lessons = lessons.filter((item) => item.classId === Number(filters.classId));

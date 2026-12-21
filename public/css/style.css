@@ -242,7 +242,6 @@ h1 { font: 700 clamp(28px, 3vw, 36px)/1.15 "Manrope", sans-serif; letter-spacing
   .class-row { gap: 7px; }
 }
 
-/* Общие элементы статических страниц. Цвета наследуются от исходных главных. */
 select, textarea, button { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

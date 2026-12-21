@@ -20,7 +20,6 @@ app.use(function (request, response, next) {
   next();
 });
 
-// проверка для ci/cd
 app.get("/health", (request, response) => {
   response.json({ ok: true });
 });
@@ -40,7 +39,6 @@ app.use("/api/attendance", attendanceRouter);
 app.use("/api/materials", materialRouter);
 app.use("/api/users", userRouter);
 
-// Старые адреса оставлены, чтобы существующие запросы продолжали работать.
 app.use("/homework", homeworkRouter);
 app.use("/student", studentRouter);
 app.use("/teacher", teacherRouter);

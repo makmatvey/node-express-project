@@ -1,4 +1,3 @@
-// Тесты для CI/CD были сгенерены LLM
 
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
@@ -46,7 +45,6 @@ test("server serves health, pages, assets and JSON 404", { timeout: 20000 }, asy
         ready = true;
         break;
       } catch {
-        // Retry until the app has bound its port (also used for Docker startup).
       }
     }
     await delay(100);

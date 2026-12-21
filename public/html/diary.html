@@ -2,9 +2,11 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Дневник — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/schedule.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /diary. Данные приведены для примера. -->
+<body data-role="student">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,157 +51,20 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Дневник</h1>
-<p class="subtitle">11А класс · 2-я четверть</p>
-</div>
-</div>
-<div class="toolbar">
-<div class="button-group"><button type="button" class="secondary-button" aria-label="Предыдущая неделя">Назад</button><strong>7–12 декабря 2026</strong><button type="button" class="secondary-button" aria-label="Следующая неделя">Вперёд</button>
-</div><span class="status info">Неделя в примере</span>
-</div>
-<div class="diary-grid">
-<section class="panel diary-day">
-<h2>Понедельник, 7 декабря</h2>
-<ol class="day-lessons">
-<li><time>08:30</time>
-<div>
-<h3>Алгебра</h3>
-<p>Логарифм числа</p><a href="homework-detail.html">ДЗ: № 136–140</a>
-</div><span class="mark" aria-label="Оценка: 9">9</span>
-</li>
-<li><time>09:25</time>
-<div>
-<h3>Физика</h3>
-<p>Механические колебания</p><a href="homework-detail.html">ДЗ: § 9, вопросы 1–4</a>
-</div><span class="mark" aria-label="Оценка: 8">8</span>
-</li>
-<li><time>10:25</time>
-<div>
-<h3>Английский язык</h3>
-<p>Music and cinema</p><a href="homework-detail.html">ДЗ: Unit 3, ex. 4</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-</ol>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Дневник</h1><p id="pageSubtitle" class="subtitle">Выберите ученика для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="studentField"><span>Ученик</span><select id="studentFilter" name="studentId"></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><label class="field"><span>С даты</span><input id="fromDate" name="from" type="date"></label>
+<label class="field"><span>По дату</span><input id="toDate" name="to" type="date"></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><div class="panel table-scroll" tabindex="0" role="region" aria-label="Уроки и домашние задания">
+<table><caption>Уроки и домашние задания</caption><thead><tr><th scope="col">Дата</th><th scope="col">Время</th><th scope="col">Предмет и тема</th><th scope="col">Домашнее задание</th><th scope="col">Оценки</th></tr></thead>
+<tbody id="diaryList"></tbody></table></div></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
 </section>
-<section class="panel diary-day">
-<h2>Вторник, 8 декабря</h2>
-<ol class="day-lessons">
-<li><time>08:30</time>
-<div>
-<h3>Английский язык</h3>
-<p>Review Unit 3</p><a href="homework-detail.html">ДЗ: Повторить лексику</a>
-</div><span class="mark" aria-label="Оценка: 6">6</span>
-</li>
-<li><time>09:25</time>
-<div>
-<h3>История Беларуси</h3>
-<p>Беларусь в XIX веке</p><a href="homework-detail.html">ДЗ: § 12, составить план</a>
-</div><span class="mark" aria-label="Оценка: 8">8</span>
-</li>
-<li><time>10:25</time>
-<div>
-<h3>Алгебра</h3>
-<p>Свойства логарифмов</p><a href="homework-detail.html">ДЗ: № 141</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-</ol>
-</section>
-<section class="panel diary-day">
-<h2>Среда, 9 декабря</h2>
-<ol class="day-lessons">
-<li><time>08:30</time>
-<div>
-<h3>Физика</h3>
-<p>Волны и их свойства</p><a href="homework-detail.html">ДЗ: § 10, вопросы 1–3</a>
-</div><span class="mark" aria-label="Оценка: 9">9</span>
-</li>
-<li><time>09:25</time>
-<div>
-<h3>Беларуская мова</h3>
-<p>Складаныя сказы</p><a href="homework-detail.html">ДЗ: Практыкаванне 85</a>
-</div><span class="mark" aria-label="Оценка: 7">7</span>
-</li>
-<li><time>10:25</time>
-<div>
-<h3>Алгебра</h3>
-<p>Логарифмические выражения</p><a href="homework-detail.html">ДЗ: № 142–144</a>
-</div><span class="mark" aria-label="Оценка: 8">8</span>
-</li>
-</ol>
-</section>
-<section class="panel diary-day">
-<h2>Четверг, 10 декабря</h2>
-<ol class="day-lessons">
-<li><time>08:30</time>
-<div>
-<h3>Алгебра</h3>
-<p>Логарифмические уравнения</p><a href="homework-detail.html">ДЗ: № 142–148</a>
-</div><span class="mark" aria-label="Оценка: 6">6</span>
-</li>
-<li><time>09:25</time>
-<div>
-<h3>Химия</h3>
-<p>Органические вещества</p><a href="homework-detail.html">ДЗ: § 15</a>
-</div><span class="mark" aria-label="Оценка: 8">8</span>
-</li>
-<li><time>10:25</time>
-<div>
-<h3>Английский язык</h3>
-<p>Reviewing a film</p><a href="homework-detail.html">ДЗ: Написать отзыв</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-</ol>
-</section>
-<section class="panel diary-day">
-<h2>Пятница, 11 декабря</h2>
-<ol class="day-lessons">
-<li><time>08:30</time>
-<div>
-<h3>Английский язык</h3>
-<p>Reviewing a film or a book</p><a href="homework-detail.html">ДЗ: Unit 3, ex. 7</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-<li><time>09:25</time>
-<div>
-<h3>Беларуская мова</h3>
-<p>Бяззлучнікавыя сказы</p><a href="homework-detail.html">ДЗ: Практыкаванне 91</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-<li><time>10:25</time>
-<div>
-<h3>Физика</h3>
-<p>Механические волны. Звук</p><a href="homework-detail.html">ДЗ: § 10, задачи 1–3</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-<li><time>11:20</time>
-<div>
-<h3>Алгебра</h3>
-<p>Логарифмические уравнения</p><a href="homework-detail.html">ДЗ: № 149–152</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-</ol>
-</section>
-<section class="panel diary-day">
-<h2>Суббота, 12 декабря</h2>
-<ol class="day-lessons">
-<li><time>08:30</time>
-<div>
-<h3>Алгебра</h3>
-<p>Решение задач</p><a href="homework-detail.html">ДЗ: Повторить § 12</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-<li><time>09:25</time>
-<div>
-<h3>Физическая культура</h3>
-<p>Спортивные игры</p><a href="homework-detail.html">ДЗ: Спортивная форма</a>
-</div><span class="mark" aria-label="Оценка: не выставлена">—</span>
-</li>
-</ol>
-</section>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

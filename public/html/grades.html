@@ -2,9 +2,11 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Мои оценки — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/grades.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /grades. Данные приведены для примера. -->
+<body data-role="student">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,124 +51,24 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Мои оценки</h1>
-<p class="subtitle">Текущие оценки и итоги по предметам.</p>
-</div>
-</div>
-<form class="filters" aria-label="Фильтры">
-<label class="field"><span>Период</span><select name="period"><option>2-я четверть</option><option>1-я четверть</option><option>Учебный год</option></select>
-</label>
-<label class="field"><span>Предмет</span><select name="subject"><option>Все предметы</option><option>Алгебра</option><option>Физика</option><option>Английский язык</option></select>
-</label><button type="button" class="secondary-button">Применить</button>
-</form>
-<section class="kpi-grid" aria-label="Краткая статистика">
-<div class="kpi">
-<div class="kpi-label">Средний балл</div>
-<div class="kpi-value">7,52</div>
-<div class="kpi-foot">за 2-ю четверть</div>
-</div>
-<div class="kpi">
-<div class="kpi-label">Оценок</div>
-<div class="kpi-value">42</div>
-<div class="kpi-foot">по всем предметам</div>
-</div>
-<div class="kpi">
-<div class="kpi-label">Посещаемость</div>
-<div class="kpi-value">92,3%</div>
-<div class="kpi-foot">за четверть</div>
-</div>
-<div class="kpi">
-<div class="kpi-label">Пропусков</div>
-<div class="kpi-value">6</div>
-<div class="kpi-foot">уроков</div>
-</div>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Мои оценки</h1><p id="pageSubtitle" class="subtitle">Выберите ученика для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="studentField"><span>Ученик</span><select id="studentFilter" name="studentId"></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><label class="field"><span>С даты</span><input id="fromDate" name="from" type="date"></label>
+<label class="field"><span>По дату</span><input id="toDate" name="to" type="date"></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><section class="panel sheet"><h2>Средний балл</h2><p id="averageGrade">—</p></section>
+<div class="panel table-scroll" tabindex="0" role="region" aria-label="Успеваемость по предметам">
+<table><caption>Успеваемость по предметам</caption><thead><tr><th scope="col">Предмет</th><th scope="col">Средний балл</th><th scope="col">Количество оценок</th></tr></thead>
+<tbody id="subjectsSummary"></tbody></table></div>
+<div class="panel table-scroll" tabindex="0" role="region" aria-label="Оценки">
+<table><caption>Оценки</caption><thead><tr><th scope="col">Дата</th><th scope="col">Предмет</th><th scope="col">Оценка</th><th scope="col">Комментарий</th></tr></thead>
+<tbody id="gradesList"></tbody></table></div></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
 </section>
-<div class="panel table-scroll" tabindex="0" role="region" aria-label="Успеваемость за 2-ю четверть">
-<table><caption>Успеваемость за 2-ю четверть</caption>
-<thead>
-<tr>
-<th scope="col">Предмет</th>
-<th scope="col">Текущие оценки</th>
-<th scope="col">Средний балл</th>
-<th scope="col">Итог</th>
-</tr>
-</thead>
-<tbody data-collection="grades">
-<tr data-item="grades" data-id="demo-1">
-<th scope="row">Алгебра</th>
-<td>9 · 8 · 6</td>
-<td>7,67</td>
-<td>—</td>
-</tr>
-<tr data-item="grades" data-id="demo-2">
-<th scope="row">Физика</th>
-<td>8 · 8 · 9</td>
-<td>8,33</td>
-<td>—</td>
-</tr>
-<tr data-item="grades" data-id="demo-3">
-<th scope="row">Английский язык</th>
-<td>8 · 6 · 9</td>
-<td>7,67</td>
-<td>—</td>
-</tr>
-<tr data-item="grades" data-id="demo-4">
-<th scope="row">Беларуская мова</th>
-<td>7 · 7 · 8</td>
-<td>7,33</td>
-<td>—</td>
-</tr>
-<tr data-item="grades" data-id="demo-5">
-<th scope="row">История Беларуси</th>
-<td>6 · 7 · 8</td>
-<td>7,00</td>
-<td>—</td>
-</tr>
-<tr data-item="grades" data-id="demo-6">
-<th scope="row">Химия</th>
-<td>7 · 8 · 6</td>
-<td>7,00</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-</div>
-<h2 class="section-title">Последние оценки</h2>
-<div class="panel table-scroll" tabindex="0" role="region" aria-label="Детализация оценок">
-<table><caption>Детализация оценок</caption>
-<thead>
-<tr>
-<th scope="col">Дата</th>
-<th scope="col">Предмет</th>
-<th scope="col">Работа</th>
-<th scope="col">Оценка</th>
-</tr>
-</thead>
-<tbody data-collection="grades">
-<tr data-item="grades" data-id="demo-7">
-<th scope="row">10.12.2026</th>
-<td>Алгебра</td>
-<td>Решение логарифмических уравнений</td>
-<td>6</td>
-</tr>
-<tr data-item="grades" data-id="demo-8">
-<th scope="row">09.12.2026</th>
-<td>Физика</td>
-<td>Устный ответ: механические волны</td>
-<td>9</td>
-</tr>
-<tr data-item="grades" data-id="demo-9">
-<th scope="row">08.12.2026</th>
-<td>Английский язык</td>
-<td>Practice: Music and cinema</td>
-<td>6</td>
-</tr>
-</tbody>
-</table>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

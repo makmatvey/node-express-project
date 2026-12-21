@@ -53,7 +53,7 @@ test("server serves health, pages, assets and JSON 404", { timeout: 20000 }, asy
   }
   assert.ok(ready, `Server did not become ready: ${baseUrl || "no listening port"}\n${logs}`);
 
-  for (const route of ["/", "/html/login.html", "/css/style.css", "/css/refresh.css", "/assets/study.svg"]) {
+  for (const route of ["/", "/html/login.html", "/css/style.css", "/css/refresh.css", "/assets/study.svg", "/js/app.js", "/js/homework.js", "/js/schedule.js", "/js/grades.js", "/js/journal.js", "/js/materials.js", "/js/subjects.js", "/js/dashboard.js"]) {
     const response = await fetch(`${baseUrl}${route}`, { signal: AbortSignal.timeout(2000) });
     assert.equal(response.status, 200, route);
     assert.ok((await response.text()).length > 0, `${route} must not be empty`);

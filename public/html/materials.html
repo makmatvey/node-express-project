@@ -2,9 +2,11 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Учебники и материалы — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/materials.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /materials. Данные приведены для примера. -->
+<body data-role="student">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,47 +51,17 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Учебники и материалы</h1>
-<p class="subtitle">Всё для уроков и самостоятельного повторения.</p>
-</div>
-</div>
-<form class="filters" aria-label="Фильтры">
-<label class="field"><span>Поиск</span><input type="search" name="q"  placeholder="Название или тема">
-</label>
-<label class="field"><span>Предмет</span><select name="subject"><option>Все предметы</option><option>Алгебра</option><option>Физика</option><option>Английский язык</option></select>
-</label>
-<label class="field"><span>Тип</span><select name="type"><option>Все материалы</option><option>Учебники</option><option>Конспекты</option></select>
-</label><button type="button" class="secondary-button">Применить</button>
-</form>
-<div class="resource-grid">
-<article data-item="materials" data-id="demo-1" class="panel resource">
-<div class="book-cover"><span>11 класс</span><strong>Алгебра</strong><span>Учебник</span>
-</div>
-<div class="sheet">
-<h2>Алгебра</h2>
-<p class="muted">Логарифмы, уравнения и функции</p><a class="secondary-button" href="material.html">Открыть материал</a>
-</div>
-</article>
-<article data-item="materials" data-id="demo-2" class="panel resource">
-<div class="book-cover"><span>11 класс</span><strong>Физика</strong><span>Конспект</span>
-</div>
-<div class="sheet">
-<h2>Физика</h2>
-<p class="muted">Механические колебания и волны</p><a class="secondary-button" href="material.html">Открыть материал</a>
-</div>
-</article>
-<article data-item="materials" data-id="demo-3" class="panel resource">
-<div class="book-cover"><span>11 класс</span><strong>Английский язык</strong><span>Материал к уроку</span>
-</div>
-<div class="sheet">
-<h2>Английский язык</h2>
-<p class="muted">Unit 3 · Music and cinema</p><a class="secondary-button" href="material.html">Открыть материал</a>
-</div>
-</article>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Учебники и материалы</h1><p id="pageSubtitle" class="subtitle">Выберите ученика для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="studentField"><span>Ученик</span><select id="studentFilter" name="studentId"></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><div id="materialsList" class="stack"></div></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
+</section>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

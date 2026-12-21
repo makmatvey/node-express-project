@@ -2,9 +2,11 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Предметы и темы — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/subjects.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /subjects. Данные приведены для примера. -->
+<body data-role="shared">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,81 +51,17 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Предметы и темы</h1>
-<p class="subtitle">Учебный план и материалы для уроков.</p>
-</div>
-</div>
-<form class="filters" aria-label="Фильтры">
-<label class="field"><span>Предмет</span><select name="subject"><option>Алгебра</option><option>Геометрия</option></select>
-</label>
-<label class="field"><span>Класс</span><select name="classId"><option>11А</option><option>8Б</option><option>7А</option></select>
-</label><button type="button" class="secondary-button">Применить</button>
-</form>
-<div class="stack">
-<details class="panel topic" >
-<summary>Степени и корни<span>6 уроков · Раздел пройден</span>
-</summary>
-<div class="sheet">
-<div class="record">
-<div>
-<h3>Степень с рациональным показателем</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-<div class="record">
-<div>
-<h3>Преобразования выражений</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-</div>
-</details>
-<details class="panel topic" open>
-<summary>Логарифмы<span>8 уроков · Текущий раздел</span>
-</summary>
-<div class="sheet">
-<div class="record">
-<div>
-<h3>Определение логарифма</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-<div class="record">
-<div>
-<h3>Свойства логарифмов</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-<div class="record">
-<div>
-<h3>Логарифмические уравнения</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-</div>
-</details>
-<details class="panel topic" >
-<summary>Производная<span>10 уроков · Следующий раздел</span>
-</summary>
-<div class="sheet">
-<div class="record">
-<div>
-<h3>Производная функции</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-<div class="record">
-<div>
-<h3>Геометрический смысл производной</h3>
-<p>Тема урока</p>
-</div><a class="secondary-button" href="teacher-materials.html">Материал</a>
-</div>
-</div>
-</details>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Предметы и темы</h1><p id="pageSubtitle" class="subtitle">Выберите ученика для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="studentField"><span>Ученик</span><select id="studentFilter" name="studentId"></select></label><label class="field" id="teacherField"><span>Учитель</span><select id="teacherFilter" name="teacherId"></select></label><label class="field" id="classField"><span>Класс</span><select id="classFilter" name="classId"><option value="">Все</option></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><div id="subjectsList" class="stack"></div></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
+</section>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

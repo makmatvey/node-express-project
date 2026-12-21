@@ -7,8 +7,13 @@
   <title>Главная учителя — PARRA</title>
   <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/schedule.js" defer></script>
+<script src="/js/homework.js" defer></script>
+<script src="/js/journal.js" defer></script>
+<script src="/js/dashboard.js" defer></script>
 </head>
-<body>
+<body data-role="teacher">
 <!-- Статическая главная. Маршрут: /. Данные демонстрационные. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
@@ -43,197 +48,27 @@
 </aside>
 <main class="main" id="main-content">
   <header class="topbar">
-    <div class="breadcrumb"><strong>Пятница, 11 декабря</strong> · Средняя школа № 12, г. Минска</div>
+    <div class="breadcrumb"><strong>Средняя школа № 12</strong> · Минск</div>
     <div class="top-actions"><a class="top-pill" href="pages.html">Все страницы</a><a class="top-pill" href="../index.html">Кабинет ученика</a><a class="secondary-button" href="login.html">Вход</a>
 </div>
   </header>
-  <div class="content">
-    <div class="page-heading">
-      <div>
-<div class="eyebrow">Панель преподавателя</div>
-<h1>Добрый день, Ирина.</h1>
-<p class="subtitle">Ваши классы, расписание и текущие задачи.</p>
-</div>
-      <div class="date-chip"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m4 0h2m-8 3h2"/></svg> &nbsp; Пятница, 11 декабря</div>
-    </div>
-    <section class="teacher-welcome">
-<div class="avatar">ИК</div>
-<div>
-<h2>Всё важное — перед глазами</h2>
-<p>Три класса, четыре урока сегодня и несколько задач, которые стоит закрыть.</p>
-</div>
+  <div class="content workspace">
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Учебный день</h1><p id="pageSubtitle" class="subtitle">Выберите учителя для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="teacherField"><span>Учитель</span><select id="teacherFilter" name="teacherId"></select></label><label class="field" id="classField"><span>Класс</span><select id="classFilter" name="classId"><option value="">Все</option></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><label class="field"><span>С даты</span><input id="fromDate" name="from" type="date"></label>
+<label class="field"><span>По дату</span><input id="toDate" name="to" type="date"></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><section><h2>Уроки сегодня</h2><p id="todayDate" class="muted"></p><div class="panel table-scroll" tabindex="0" role="region" aria-label="Расписание уроков">
+<table><caption>Расписание уроков</caption><thead><tr><th scope="col">Дата</th><th scope="col">Время</th><th scope="col">Класс</th><th scope="col">Предмет и тема</th><th scope="col">Учитель</th><th scope="col">Кабинет</th></tr></thead>
+<tbody id="dashboardLessonsList"></tbody></table></div><p id="todayLessonsEmpty" class="muted" hidden>На сегодня уроков нет.</p></section>
+<section><h2>Домашние задания</h2><div id="dashboardHomeworkList" class="stack"></div><p id="dashboardHomeworkEmpty" class="muted" hidden>Открытых заданий нет.</p></section><section><h2>Мои классы</h2><div id="dashboardClassesList" class="stack"></div><p id="dashboardClassesEmpty" class="muted" hidden>Классы не найдены.</p></section></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
 </section>
-    <section class="kpi-grid">
-      <div class="kpi">
-<div class="kpi-label">▦ &nbsp;Мои классы</div>
-<div class="kpi-value">3</div>
-<div class="kpi-foot">7А, 8Б и 11А</div>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
-      <div class="kpi">
-<div class="kpi-label">◷ &nbsp;Уроки сегодня</div>
-<div class="kpi-value">4</div>
-<div class="kpi-foot">ближайший в 09:25</div>
-</div>
-      <div class="kpi">
-<div class="kpi-label">☷ &nbsp;Нужно проверить</div>
-<div class="kpi-value">12</div>
-<div class="kpi-foot">работ и домашних заданий</div>
-</div>
-      <div class="kpi">
-<div class="kpi-label">♧ &nbsp;Требуют внимания</div>
-<div class="kpi-value">3</div>
-<div class="kpi-foot">ученика по вашим классам</div>
-</div>
-    </section>
-    <div class="dashboard-grid">
-      <section>
-        <div class="section-head">
-<h2>План на сегодня</h2><a class="text-link" href="schedule.html">Расписание ↗</a>
-</div>
-        <div class="panel lesson-list">
-          <article data-item="teacher" data-id="demo-1" class="lesson">
-<div class="lesson-time">09:25<div class="lesson-number">2-й урок</div>
-</div>
-<div class="lesson-bar" style="--lesson-color:#4f82f5">
-</div>
-<div>
-<div class="lesson-subject">Алгебра · 8Б</div>
-<div class="lesson-topic">Квадратные уравнения</div>
-<div class="lesson-details"><span>♧ каб. 214</span><span>24 ученика</span>
-</div>
-</div><span class="lesson-tag">Сейчас</span>
-</article>
-          <article data-item="teacher" data-id="demo-2" class="lesson">
-<div class="lesson-time">10:25<div class="lesson-number">3-й урок</div>
-</div>
-<div class="lesson-bar" style="--lesson-color:#a17bea">
-</div>
-<div>
-<div class="lesson-subject">Алгебра · 7А</div>
-<div class="lesson-topic">Линейные уравнения</div>
-<div class="lesson-details"><span>♧ каб. 214</span><span>26 учеников</span>
-</div>
-</div>
-</article>
-          <article data-item="teacher" data-id="demo-3" class="lesson">
-<div class="lesson-time">12:20<div class="lesson-number">5-й урок</div>
-</div>
-<div class="lesson-bar" style="--lesson-color:#38b9a4">
-</div>
-<div>
-<div class="lesson-subject">Алгебра · 11А</div>
-<div class="lesson-topic">Логарифмические уравнения</div>
-<div class="lesson-details"><span>♧ каб. 214</span><span>20 учеников</span>
-</div>
-</div>
-</article>
-          <article data-item="teacher" data-id="demo-4" class="lesson">
-<div class="lesson-time">13:15<div class="lesson-number">6-й урок</div>
-</div>
-<div class="lesson-bar" style="--lesson-color:#e2a95e">
-</div>
-<div>
-<div class="lesson-subject">Факультатив · 11А</div>
-<div class="lesson-topic">Подготовка к ЦЭ</div>
-<div class="lesson-details"><span>♧ каб. 214</span><span>12 учеников</span>
-</div>
-</div>
-</article>
-        </div>
-        <div class="section-head" style="margin-top:22px">
-<h2>Классы</h2><a class="text-link" href="journal.html">Все классы ↗</a>
-</div>
-        <div class="panel class-list">
-          <div class="class-row">
-<div>
-<div class="class-name">11А · Алгебра</div>
-<div class="class-detail">20 учеников · 4 работы ожидают проверки</div>
-</div>
-<div>
-<div class="class-average">7,8</div>
-<div class="class-label">средний балл</div>
-</div><span class="status warning">2 требуют внимания</span>
-</div>
-          <div class="class-row">
-<div>
-<div class="class-name">8Б · Алгебра</div>
-<div class="class-detail">24 ученика · 5 работ ожидают проверки</div>
-</div>
-<div>
-<div class="class-average">8,1</div>
-<div class="class-label">средний балл</div>
-</div><span class="status success">Всё хорошо</span>
-</div>
-          <div class="class-row">
-<div>
-<div class="class-name">7А · Алгебра</div>
-<div class="class-detail">26 учеников · 3 работы ожидают проверки</div>
-</div>
-<div>
-<div class="class-average">7,4</div>
-<div class="class-label">средний балл</div>
-</div><span class="status warning">1 требует внимания</span>
-</div>
-        </div>
-      </section>
-      <aside class="right-column">
-        <section>
-<div class="section-head">
-<h2>Нужно сделать</h2><a class="text-link" href="review.html">Все задачи ↗</a>
-</div>
-          <div class="panel task-list">
-            <div class="task"><span class="task-check"></span>
-<div>
-<div class="task-title">Проверить контрольную</div>
-<div class="task-meta">11А · 4 работы · до конца дня</div>
-</div><span class="status warning">ВАЖНО</span>
-</div>
-            <div class="task"><span class="task-check"></span>
-<div>
-<div class="task-title">Выставить оценки за урок</div>
-<div class="task-meta">8Б · Алгебра · вчера</div>
-</div><span class="status info">ОЖИДАЕТ</span>
-</div>
-            <div class="task"><span class="task-check"></span>
-<div>
-<div class="task-title">Добавить домашнее задание</div>
-<div class="task-meta">7А · следующий урок</div>
-</div><span class="status info">ПЛАН</span>
-</div>
-          </div>
-        </section>
-        <section>
-<div class="section-head">
-<h2>Требуют внимания</h2><a class="text-link" href="analytics.html">Аналитика ↗</a>
-</div>
-          <div class="panel task-list">
-            <div class="task">
-<div class="avatar" style="width:30px;height:30px;border-radius:9px;font-size:10px">АМ</div>
-<div>
-<div class="task-title">Александр М.</div>
-<div class="task-meta">11А · пропуски и снижение среднего балла</div>
-</div><span class="status warning">ВНИМАНИЕ</span>
-</div>
-            <div class="task">
-<div class="avatar" style="width:30px;height:30px;border-radius:9px;font-size:10px;background:linear-gradient(135deg,#39b99e,#268a9e)">ЕП</div>
-<div>
-<div class="task-title">Екатерина П.</div>
-<div class="task-meta">7А · не сданы 3 задания</div>
-</div><span class="status warning">ВНИМАНИЕ</span>
-</div>
-            <div class="task">
-<div class="avatar" style="width:30px;height:30px;border-radius:9px;font-size:10px;background:linear-gradient(135deg,#ad7ae8,#7554c9)">ИВ</div>
-<div>
-<div class="task-title">Илья В.</div>
-<div class="task-meta">11А · требуется проверить динамику</div>
-</div><span class="status info">НАБЛЮДАТЬ</span>
-</div>
-          </div>
-        </section>
-      </aside>
-    </div>
-    <footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Демонстрационные данные</footer>
-  </div>
 </main>
 </div>
 </body>

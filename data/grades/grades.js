@@ -141,6 +141,16 @@ function getSortedGrades(field = "id", order = "asc", limit) {
 function searchGrades(filters = {}) {
   let result = getSortedGrades(filters.sortBy, filters.order);
 
+  // Класс, предмет и учителя узнаём по уроку, к которому относится оценка.
+  if (filters.classId || filters.subjectId || filters.teacherId) {
+    let lessons = getAllLessons();
+    if (filters.classId) lessons = lessons.filter((item) => item.classId === Number(filters.classId));
+    if (filters.subjectId) lessons = lessons.filter((item) => item.subjectId === Number(filters.subjectId));
+    if (filters.teacherId) lessons = lessons.filter((item) => item.teacherId === Number(filters.teacherId));
+    const lessonIds = lessons.map((item) => item.id);
+    result = result.filter((item) => lessonIds.includes(item.lessonId));
+  }
+
   if (filters.id !== undefined && filters.id !== "") {
     result = result.filter((item) => item.id === Number(filters.id));
   }

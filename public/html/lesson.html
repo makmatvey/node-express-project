@@ -2,9 +2,12 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Журнал урока — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/homework.js" defer></script>
+<script src="/js/journal.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /lesson. Данные приведены для примера. -->
+<body data-role="teacher">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,87 +52,21 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Журнал урока</h1>
-<p class="subtitle">11А · Алгебра · 11 декабря 2026</p>
-</div>
-</div>
-<form class="panel sheet form-grid">
-<label class="field"><span>Дата урока</span><input type="date" name="lessonDate" value="2026-12-11" >
-</label>
-<label class="field"><span>Класс</span><select name="classId"><option>11А</option><option>8Б</option><option>7А</option></select>
-</label>
-<label class="field"><span>Тема урока</span><input type="text" name="topic" value="Логарифмические уравнения" >
-</label>
-<label class="field"><span>Тип работы</span><select name="workType"><option>Работа на уроке</option><option>Самостоятельная работа</option><option>Контрольная работа</option></select>
-</label>
-</form>
-<p class="muted section-gap">Оценки по десятибалльной шкале. Отсутствие отмечается отдельно.</p>
-<form>
-<div class="panel table-scroll" tabindex="0" role="region" aria-label="Оценки и посещаемость · фрагмент класса">
-<table><caption>Оценки и посещаемость · фрагмент класса</caption>
-<thead>
-<tr>
-<th scope="col">Ученик</th>
-<th scope="col">Оценка</th>
-<th scope="col">Присутствие</th>
-<th scope="col">Комментарий</th>
-</tr>
-</thead>
-<tbody data-collection="lesson">
-<tr data-item="lesson" data-id="demo-1">
-<th scope="row">Бондарь Анна</th>
-<td><input class="grade-input" aria-label="Оценка: Бондарь Анна" name="grade_1" type="number" min="1" max="10" >
-</td>
-<td><select aria-label="Посещаемость: Бондарь Анна" name="attendance_1"><option>Присутствует</option><option>Отсутствует</option><option>Уважительная причина</option></select>
-</td>
-<td><input aria-label="Комментарий: Бондарь Анна" name="comment_1" type="text" placeholder="Комментарий">
-</td>
-</tr>
-<tr data-item="lesson" data-id="demo-2">
-<th scope="row">Иванов Илья</th>
-<td><input class="grade-input" aria-label="Оценка: Иванов Илья" name="grade_2" type="number" min="1" max="10" >
-</td>
-<td><select aria-label="Посещаемость: Иванов Илья" name="attendance_2"><option>Присутствует</option><option>Отсутствует</option><option>Уважительная причина</option></select>
-</td>
-<td><input aria-label="Комментарий: Иванов Илья" name="comment_2" type="text" placeholder="Комментарий">
-</td>
-</tr>
-<tr data-item="lesson" data-id="demo-3">
-<th scope="row">Карпович Даниил</th>
-<td><input class="grade-input" aria-label="Оценка: Карпович Даниил" name="grade_3" type="number" min="1" max="10" value="6">
-</td>
-<td><select aria-label="Посещаемость: Карпович Даниил" name="attendance_3"><option>Присутствует</option><option>Отсутствует</option><option>Уважительная причина</option></select>
-</td>
-<td><input aria-label="Комментарий: Карпович Даниил" name="comment_3" type="text" placeholder="Комментарий">
-</td>
-</tr>
-<tr data-item="lesson" data-id="demo-4">
-<th scope="row">Морозов Александр</th>
-<td><input class="grade-input" aria-label="Оценка: Морозов Александр" name="grade_4" type="number" min="1" max="10" >
-</td>
-<td><select aria-label="Посещаемость: Морозов Александр" name="attendance_4"><option>Присутствует</option><option>Отсутствует</option><option>Уважительная причина</option></select>
-</td>
-<td><input aria-label="Комментарий: Морозов Александр" name="comment_4" type="text" placeholder="Комментарий">
-</td>
-</tr>
-<tr data-item="lesson" data-id="demo-5">
-<th scope="row">Петрова Екатерина</th>
-<td><input class="grade-input" aria-label="Оценка: Петрова Екатерина" name="grade_5" type="number" min="1" max="10" >
-</td>
-<td><select aria-label="Посещаемость: Петрова Екатерина" name="attendance_5"><option>Присутствует</option><option>Отсутствует</option><option>Уважительная причина</option></select>
-</td>
-<td><input aria-label="Комментарий: Петрова Екатерина" name="comment_5" type="text" placeholder="Комментарий">
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="form-actions"><button class="primary-button" type="button">Сохранить журнал</button><a class="secondary-button" href="homework-form.html">Задать домашнее задание</a><a class="secondary-button" href="class.html">К классу</a>
-</div>
-</form>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Журнал урока</h1><p id="pageSubtitle" class="subtitle">Подробная информация</p></div></div>
+
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><section class="panel sheet"><h2 id="lessonTitle">Урок</h2><p id="lessonDate"></p><p>Кабинет: <span id="lessonRoom"></span></p><p id="lessonTopic"></p><p id="lessonTeacher"></p></section>
+<div class="panel table-scroll" tabindex="0" role="region" aria-label="Журнал урока">
+<table><caption>Журнал урока</caption><thead><tr><th scope="col">Ученик</th><th scope="col">Посещаемость</th><th scope="col">Оценки</th><th scope="col">Комментарий</th></tr></thead>
+<tbody id="lessonStudentsList"></tbody></table></div>
+<section><h2>Домашние задания к уроку</h2><div id="lessonHomeworkList" class="stack"></div><p id="lessonHomeworkEmpty" class="muted" hidden>Домашние задания не заданы.</p></section></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
+</section>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

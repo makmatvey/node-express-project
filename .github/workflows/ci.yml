@@ -70,7 +70,7 @@ jobs:
           SMOKE_BASE_URL: http://127.0.0.1:18080
         run: |
           docker run -d --name parra-ci -p 127.0.0.1:18080:3000 parra:ci
-          npm test
+          npm run test:smoke
           test "$(docker inspect --format '{{.Config.User}}' parra-ci)" = node
           for attempt in $(seq 1 20); do
             status=$(docker inspect --format '{{.State.Health.Status}}' parra-ci)

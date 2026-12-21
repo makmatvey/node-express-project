@@ -2,9 +2,11 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Журнал классов — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/journal.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /journal. Данные приведены для примера. -->
+<body data-role="teacher">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,45 +51,17 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Журнал классов</h1>
-<p class="subtitle">Выбери класс, чтобы открыть уроки и успеваемость.</p>
-</div>
-</div>
-<form class="filters" aria-label="Фильтры">
-<label class="field"><span>Учебный год</span><select name="year"><option>2026 / 2027</option></select>
-</label>
-<label class="field"><span>Предмет</span><select name="subject"><option>Алгебра</option><option>Геометрия</option></select>
-</label><button type="button" class="secondary-button">Применить</button>
-</form>
-<div class="stack">
-<article data-item="journal" data-id="demo-1" class="panel sheet">
-<div class="section-head">
-<h2>11А · Алгебра</h2><span class="status info">2-я четверть</span>
-</div>
-<p class="muted">20 учеников · средний балл 7,8 · 4 работы на проверке</p>
-<div class="button-group"><a class="primary-button" href="class.html">Пример обзора класса</a><a class="secondary-button" href="lesson.html">Пример журнала урока</a>
-</div>
-</article>
-<article data-item="journal" data-id="demo-2" class="panel sheet">
-<div class="section-head">
-<h2>8Б · Алгебра</h2><span class="status info">2-я четверть</span>
-</div>
-<p class="muted">24 учеников · средний балл 8,1 · 5 работы на проверке</p>
-<div class="button-group"><a class="primary-button" href="class.html">Пример обзора класса</a><a class="secondary-button" href="lesson.html">Пример журнала урока</a>
-</div>
-</article>
-<article data-item="journal" data-id="demo-3" class="panel sheet">
-<div class="section-head">
-<h2>7А · Алгебра</h2><span class="status info">2-я четверть</span>
-</div>
-<p class="muted">26 учеников · средний балл 7,4 · 3 работы на проверке</p>
-<div class="button-group"><a class="primary-button" href="class.html">Пример обзора класса</a><a class="secondary-button" href="lesson.html">Пример журнала урока</a>
-</div>
-</article>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Журнал классов</h1><p id="pageSubtitle" class="subtitle">Выберите учителя для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="teacherField"><span>Учитель</span><select id="teacherFilter" name="teacherId"></select></label><label class="field" id="classField"><span>Класс</span><select id="classFilter" name="classId"><option value="">Все</option></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><div id="journalList" class="stack"></div></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
+</section>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

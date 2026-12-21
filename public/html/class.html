@@ -2,9 +2,12 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>11А · Алгебра — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/schedule.js" defer></script>
+<script src="/js/journal.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /journal/class. Данные приведены для примера. -->
+<body data-role="teacher">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,108 +52,23 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>11А · Алгебра</h1>
-<p class="subtitle">Успеваемость класса за 2-ю четверть.</p>
-</div>
-</div>
-<nav class="tabs" aria-label="Разделы класса"><a href="class.html" aria-current="page">Обзор класса</a><a href="lesson.html">Журнал урока</a><a href="teacher-homework.html">Домашние задания</a><a href="analytics.html">Аналитика</a>
-</nav>
-<section class="kpi-grid" aria-label="Краткая статистика">
-<div class="kpi">
-<div class="kpi-label">Учеников</div>
-<div class="kpi-value">20</div>
-<div class="kpi-foot">в классе</div>
-</div>
-<div class="kpi">
-<div class="kpi-label">Средний балл</div>
-<div class="kpi-value">7,8</div>
-<div class="kpi-foot">за четверть</div>
-</div>
-<div class="kpi">
-<div class="kpi-label">Посещаемость</div>
-<div class="kpi-value">94%</div>
-<div class="kpi-foot">за четверть</div>
-</div>
-<div class="kpi">
-<div class="kpi-label">Требуют внимания</div>
-<div class="kpi-value">3</div>
-<div class="kpi-foot">ученика</div>
-</div>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Класс</h1><p id="pageSubtitle" class="subtitle">Выберите учителя для просмотра учебных данных.</p></div></div>
+<form id="filterForm" class="filters" aria-label="Фильтры"><label class="field" id="teacherField"><span>Учитель</span><select id="teacherFilter" name="teacherId"></select></label><label class="field" id="classField"><span>Класс</span><select id="classFilter" name="classId"><option value="">Все</option></select></label><label class="field"><span>Предмет</span><select id="subjectFilter" name="subjectId"><option value="">Все</option></select></label><button id="applyFilters" type="submit" class="secondary-button">Применить</button><button id="resetFilters" type="reset" class="secondary-button">Сбросить</button></form>
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><section class="panel sheet"><h2 id="className">Класс</h2><p>Классный руководитель: <span id="classTeacher"></span></p></section>
+<div class="panel table-scroll" tabindex="0" role="region" aria-label="Ученики класса">
+<table><caption>Ученики класса</caption><thead><tr><th scope="col">Ученик</th><th scope="col">Средний балл</th><th scope="col">Оценки</th><th scope="col">Пропуски</th></tr></thead>
+<tbody id="studentsList"></tbody></table></div>
+<div class="panel table-scroll" tabindex="0" role="region" aria-label="Расписание уроков">
+<table><caption>Расписание уроков</caption><thead><tr><th scope="col">Дата</th><th scope="col">Время</th><th scope="col">Класс</th><th scope="col">Предмет и тема</th><th scope="col">Учитель</th><th scope="col">Кабинет</th></tr></thead>
+<tbody id="classLessonsList"></tbody></table></div></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
 </section>
-<div class="panel table-scroll" tabindex="0" role="region" aria-label="Ученики 11А · фрагмент журнала">
-<table><caption>Ученики 11А · фрагмент журнала</caption>
-<thead>
-<tr>
-<th scope="col">Ученик</th>
-<th scope="col">Оценки</th>
-<th scope="col">Средний балл</th>
-<th scope="col">Пропуски</th>
-<th scope="col">Наблюдение</th>
-</tr>
-</thead>
-<tbody data-collection="class">
-<tr data-item="class" data-id="demo-1">
-<th scope="row">Бондарь Анна</th>
-<td>8 · 9 · 8</td>
-<td>8,3</td>
-<td>0</td>
-<td><span class="status success">Всё хорошо</span>
-</td>
-</tr>
-<tr data-item="class" data-id="demo-2">
-<th scope="row">Иванов Илья</th>
-<td>7 · 6 · 5</td>
-<td>6,0</td>
-<td>2</td>
-<td><span class="status warning">Снижение среднего балла</span>
-</td>
-</tr>
-<tr data-item="class" data-id="demo-3">
-<th scope="row">Карпович Даниил</th>
-<td>9 · 8 · 6</td>
-<td>7,7</td>
-<td>0</td>
-<td><span class="status success">Всё хорошо</span>
-</td>
-</tr>
-<tr data-item="class" data-id="demo-4">
-<th scope="row">Морозов Александр</th>
-<td>5 · 4 · 5</td>
-<td>4,7</td>
-<td>6</td>
-<td><span class="status warning">Пропуски и низкие оценки</span>
-</td>
-</tr>
-<tr data-item="class" data-id="demo-5">
-<th scope="row">Петрова Екатерина</th>
-<td>7 · 7 · 8</td>
-<td>7,3</td>
-<td>1</td>
-<td><span class="status warning">3 задания не сданы</span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="two-columns section-gap">
-<section class="panel sheet">
-<h2>Ближайший урок</h2>
-<h3>Логарифмические уравнения</h3>
-<p class="muted">11 декабря · 12:20 · кабинет 214</p><a class="primary-button" href="lesson.html">Открыть журнал урока</a>
-</section>
-<section class="panel sheet">
-<h2>Работы на проверке</h2>
-<div class="record">
-<div>
-<h3>№ 142–148</h3>
-<p>4 ответа ожидают проверки</p>
-</div><a class="secondary-button" href="review.html">Проверить</a>
-</div>
-</section>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

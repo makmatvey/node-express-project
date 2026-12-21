@@ -2,9 +2,11 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Логарифмические уравнения — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
+<script src="/js/app.js" defer></script>
+<script src="/js/materials.js" defer></script>
 </head>
-<body>
-<!-- Статический макет. Планируемый маршрут: /material. Данные приведены для примера. -->
+<body data-role="shared">
+<!-- Учебные данные загружаются через API. -->
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -49,41 +51,20 @@
 </div>
 </header>
 <div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Логарифмические уравнения</h1>
-<p class="subtitle">Алгебра · 11 класс · § 12</p>
-</div>
-</div>
-<div class="split-layout">
-<article data-item="material" data-id="demo-1" class="panel sheet prose">
-<h2>От логарифма к уравнению</h2>
-<p>Логарифмом положительного числа b по основанию a называют показатель степени, в которую нужно возвести a, чтобы получить b.</p>
-<div class="formula">log<sub>a</sub> b = c ⇔ a<sup>c</sup> = b</div>
-<p>Основание a должно быть положительным и отличным от единицы; аргумент b должен быть положительным.</p>
-<h3>Пример</h3>
-<p>Решим уравнение log₂(x − 1) = 3. Сначала запишем ограничение: x &gt; 1. Затем получим x − 1 = 8 и x = 9.</p>
-<h3>Порядок решения</h3>
-<ol>
-<li>Определи область допустимых значений.</li>
-<li>Используй определение и свойства логарифмов.</li>
-<li>Реши полученное уравнение.</li>
-<li>Проверь корни с учётом ограничений.</li>
-</ol>
-<details>
-<summary>Проверь себя</summary>
-<p>Чему равен log₃ 27? Ответ: 3, потому что 3³ = 27.</p>
-</details>
-</article>
-<aside class="stack">
-<section class="panel sheet">
-<h2>Содержание</h2>
-<p>§ 12 · Логарифмические уравнения</p>
-<p class="muted">Учебный фрагмент для макета. Полный файл учебника пока не добавлен.</p>
-</section><a class="primary-button" href="practice.html">Перейти к практике</a><a class="secondary-button" href="materials.html">Материалы ученика</a><a class="secondary-button" href="teacher-materials.html">Материалы учителя</a>
-</aside>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
+<section aria-label="Учебные данные">
+<div class="page-heading"><div><h1>Учебный материал</h1><p id="pageSubtitle" class="subtitle">Подробная информация</p></div></div>
+
+<p id="status" role="status" aria-live="polite">Загрузка…</p>
+<button id="retryButton" type="button" class="secondary-button" hidden>Повторить загрузку</button>
+<p id="resultsCount" class="muted small" aria-live="polite"></p>
+<div id="results" class="stack" hidden><article id="materialDetail" class="panel sheet"><h2 id="materialTitle">Материал</h2><p id="materialText"></p>
+<dl class="metadata"><dt>Предмет</dt><dd id="materialSubject"></dd><dt>Тема</dt><dd id="materialTopic"></dd><dt>Учитель</dt><dd id="materialTeacher"></dd><dt>Класс</dt><dd id="materialClass"></dd></dl>
+<a id="materialLink" class="secondary-button" target="_blank" rel="noopener noreferrer" hidden>Перейти к материалу</a>
+<p id="missingLink" class="muted">Ссылка на материал пока не добавлена.</p></article></div>
+<div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>
+</section>
+<noscript><p>Для просмотра учебных данных включите JavaScript в браузере.</p></noscript>
+<footer class="footer-note">PARRA · Данные учебной платформы</footer>
 </div>
 </main>
 </div>

@@ -73,7 +73,15 @@ test("all resources support CRUD, filtering and persistence in an isolated copy"
       assert.equal((await request(route, "POST", {})).status, 400);
       assert.equal((await request(route, "POST", [])).status, 400);
       assert.equal((await request(`${route}?q=x&q=y`)).status, 400);
-      const added = await request(route, "POST", sample);
+      const payload = { ...sample };
+      if (name === "attendance") {
+        const student = (await request(`/api/students/${sample.studentId}`)).body.item;
+        const lessons = (await request(`/api/lessons?classId=${student.classId}`)).body.items;
+        const available = lessons.find((lesson) => !list.body.items.some((entry) => entry.studentId === student.id && entry.lessonId === lesson.id));
+        assert.ok(available, "a free attendance slot is available");
+        payload.lessonId = available.id;
+      }
+      const added = await request(route, "POST", payload);
       assert.equal(added.status, 201, JSON.stringify(added.body));
       const id = added.body.item.id;
       const originalId = sample.id;
@@ -92,6 +100,28 @@ test("all resources support CRUD, filtering and persistence in an isolated copy"
   const invalid = await fetch(`${base}/api/homework`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{" });
   assert.equal(invalid.status, 400);
   assert.equal((await invalid.json()).ok, false);
+  await t.test("journal validates grades, membership and duplicate attendance", async () => {
+    const grade = (await request("/api/grades/1")).body.item;
+    for (const value of [0, 11, 5.5, "8"]) {
+      assert.equal((await request("/api/grades", "POST", { ...grade, value })).status, 400);
+      assert.equal((await request(`/api/grades/${grade.id}`, "PUT", { value })).status, 400);
+    }
+    assert.equal((await request(`/api/grades/${grade.id}`, "PUT", { date: "2026-02-30" })).status, 400);
+    const lessons = (await request("/api/lessons")).body.items;
+    const student = (await request(`/api/students/${grade.studentId}`)).body.item;
+    const wrongLesson = lessons.find((lesson) => lesson.classId !== student.classId);
+    assert.equal((await request("/api/grades", "POST", { ...grade, lessonId: wrongLesson.id })).status, 400);
+    const attendance = (await request("/api/attendance/1")).body.item;
+    assert.equal((await request("/api/attendance", "POST", attendance)).status, 409);
+    assert.equal((await request(`/api/attendance/${attendance.id}`, "PUT", { status: "unknown" })).status, 400);
+    assert.equal((await request(`/api/attendance/${attendance.id}`, "PUT", { studentId: 999999 })).status, 400);
+    const added = await request("/api/grades", "POST", { ...grade, value: 9 });
+    assert.equal(added.status, 201);
+    assert.equal((await request(`/api/grades/${added.body.item.id}`, "PUT", { value: 7 })).body.item.value, 7);
+    assert.equal((await request(`/api/grades/${added.body.item.id}`, "DELETE")).status, 200);
+    const after = (await request(`/api/grades/${grade.id}`)).body.item;
+    assert.deepEqual(after, grade);
+  });
   await stop();
   base = await start();
   for (const { route, id, key } of created) {

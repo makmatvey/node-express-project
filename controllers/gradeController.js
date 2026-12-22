@@ -1,4 +1,5 @@
 const path = require("path");
+const { checkGrade } = require("../utils/checkJournal");
 
 const {
   getAllGrades,
@@ -46,6 +47,15 @@ function getGradeByIdHandler(request, response) {
 function updateGradeHandler(request, response) {
   const id = request.params.id;
   const body = request.body;
+
+  const existing = getGradeById(id);
+  if (existing) {
+    const error = checkGrade({ ...existing, ...body });
+    if (error) {
+      response.status(400).json({ ok: false, error });
+      return;
+    }
+  }
 
   const grade = updateGrade(id, body);
 
@@ -123,6 +133,11 @@ function createGradeHandler(request, response) {
     return;
   }
 
+  const error = checkGrade(body);
+  if (error) {
+    response.status(400).json({ ok: false, error });
+    return;
+  }
   const grade = addGrade(body);
 
   response.status(201).json({

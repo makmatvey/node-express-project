@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="../css/refresh.css">
 <script src="/js/app.js" defer></script>
 <script src="/js/homework.js" defer></script>
+<script src="/js/journal-edit.js" defer></script>
 <script src="/js/journal.js" defer></script>
 </head>
 <body data-role="teacher">
@@ -59,7 +60,7 @@
 <p id="resultsCount" class="muted small" aria-live="polite"></p>
 <div id="results" class="stack" hidden><section class="panel sheet"><h2 id="lessonTitle">Урок</h2><p id="lessonDate"></p><p>Кабинет: <span id="lessonRoom"></span></p><p id="lessonTopic"></p><p id="lessonTeacher"></p></section>
 <div class="panel table-scroll" tabindex="0" role="region" aria-label="Журнал урока">
-<table><caption>Журнал урока</caption><thead><tr><th scope="col">Ученик</th><th scope="col">Посещаемость</th><th scope="col">Оценки</th><th scope="col">Комментарий</th></tr></thead>
+<table><caption>Журнал урока · оценки от 1 до 10. Сохраняйте каждую запись отдельно.</caption><thead><tr><th scope="col">Ученик</th><th scope="col">Посещаемость</th><th scope="col">Оценки</th></tr></thead>
 <tbody id="lessonStudentsList"></tbody></table></div>
 <section><h2>Домашние задания к уроку</h2><div id="lessonHomeworkList" class="stack"></div><p id="lessonHomeworkEmpty" class="muted" hidden>Домашние задания не заданы.</p></section></div>
 <div id="emptyState" class="panel sheet" hidden><h2>Ничего не найдено</h2><p>Попробуйте изменить фильтры или сбросить их.</p></div>

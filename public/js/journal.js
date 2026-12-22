@@ -124,9 +124,9 @@ if (document.querySelector("#lessonStudentsList")) {
         return `
           <tr>
             <td>${escapeHtml(student.fullName)}</td>
-            <td>${entry ? escapeHtml(statusText(entry.status)) : "Не отмечено"}</td>
-            <td>${marks.map((item) => escapeHtml(item.value)).join(", ") || "—"}</td>
-            <td>${entry ? escapeHtml(entry.comment) : ""}</td>
+            <td>${createAttendanceFormHTML(student.id, lesson, entry)}</td>
+            <td>${marks.map((item) => createGradeFormHTML(student.id, lesson, item)).join("")}
+              ${createGradeFormHTML(student.id, lesson)}</td>
           </tr>`;
       }).join("");
       document.querySelector("#lessonHomeworkList").innerHTML = tasks.items.map((item) => createHomeworkCardHTML(item)).join("");

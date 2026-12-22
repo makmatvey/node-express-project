@@ -1,4 +1,5 @@
 const path = require("path");
+const { checkAttendance } = require("../utils/checkJournal");
 
 const {
   getAllAttendance,
@@ -46,6 +47,20 @@ function getAttendanceByIdHandler(request, response) {
 function updateAttendanceHandler(request, response) {
   const id = request.params.id;
   const body = request.body;
+
+  const existing = getAttendanceById(id);
+  if (existing) {
+    const data = { ...existing, ...body };
+    const error = checkAttendance(data);
+    if (error) {
+      response.status(400).json({ ok: false, error });
+      return;
+    }
+    if (getAllAttendance().some((item) => item.id !== existing.id && item.studentId === data.studentId && item.lessonId === data.lessonId)) {
+      response.status(409).json({ ok: false, error: "Посещаемость этого ученика уже отмечена на уроке" });
+      return;
+    }
+  }
 
   const attendance = updateAttendance(id, body);
 
@@ -122,6 +137,15 @@ function createAttendanceHandler(request, response) {
     return;
   }
 
+  const error = checkAttendance(body);
+  if (error) {
+    response.status(400).json({ ok: false, error });
+    return;
+  }
+  if (getAllAttendance().some((item) => item.studentId === body.studentId && item.lessonId === body.lessonId)) {
+    response.status(409).json({ ok: false, error: "Посещаемость уже отмечена. Обновите страницу и измените запись" });
+    return;
+  }
   const attendance = addAttendance(body);
 
   response.status(201).json({

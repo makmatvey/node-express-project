@@ -2,8 +2,8 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Редактирование задания — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
-</head>
-<body>
+<script src="/js/app.js" defer></script><script src="/js/homework-manage.js" defer></script></head>
+<body data-role="teacher">
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -47,42 +47,14 @@
 <div class="top-actions"><a class="top-pill" href="pages.html">Все страницы</a><a class="top-pill" href="../index.html">Кабинет ученика</a><a class="secondary-button" href="login.html">Вход</a>
 </div>
 </header>
-<div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Редактирование задания</h1>
-<p class="subtitle">Поля задания для учеников выбранного класса.</p>
-</div>
-</div>
-<div class="split-layout">
-<form class="panel sheet form-grid">
-<label class="field"><span>Класс</span><select name="classId"><option>11А</option><option>8Б</option><option>7А</option></select>
-</label>
-<label class="field"><span>Предмет</span><select name="subject"><option>Алгебра</option><option>Геометрия</option></select>
-</label>
-<label class="field"><span>Название задания</span><input type="text" name="title" value="№ 142–148" required placeholder="Например, № 142–148">
-</label>
-<label class="field"><span>Дата урока</span><input type="date" name="lessonDate" value="2026-12-11" required>
-</label>
-<label class="field"><span>Срок сдачи</span><input type="date" name="dueDate" value="2026-12-12" required>
-</label>
-<label class="field"><span>Материал или ссылка</span><input type="url" name="materialUrl"  placeholder="https://…">
-</label>
-<label class="field field-wide"><span>Текст задания</span><textarea name="text" rows="5" required>Решить задачи из учебника, с. 64. Записать область допустимых значений.</textarea>
-</label>
-<div class="form-actions field-wide"><button type="button" class="primary-button">Сохранить изменения</button><a class="secondary-button" href="teacher-homework.html">Отмена</a>
-</div>
-</form>
-<aside>
-<section class="panel sheet">
-<h2>Перед публикацией</h2>
-<p>Укажи класс, предмет, название, текст задания и срок сдачи.</p>
-<p class="muted">Сформулируй, что нужно сделать, где найти материал и как оформить ответ.</p>
-</section>
-</aside>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
-</div>
+<div class="content workspace"><div class="page-heading"><div><h1>Редактирование задания</h1><p id="pageSubtitle" class="subtitle">Выберите урок и заполните задание.</p></div></div><p id="manageStatus" role="status" aria-live="polite">Загрузка…</p><button id="reloadHomework" class="secondary-button" type="button" hidden>Повторить загрузку</button><form id="homeworkForm" class="panel sheet form-grid" hidden>
+<label class="field field-wide"><span>Урок (класс, предмет, учитель)</span><select name="lessonId" id="homeworkLesson" required></select></label>
+<label class="field field-wide"><span>Название задания</span><input name="title" required maxlength="200"></label>
+<label class="field"><span>Срок выполнения</span><input type="date" name="dueDate" required></label>
+<label class="field"><span>Статус задания для класса</span><select name="status"><option value="open">Открыто</option><option value="done">Закрыто</option></select></label>
+<label class="field field-wide"><span>Текст задания</span><textarea name="text" rows="5" required maxlength="10000"></textarea></label>
+<div class="form-actions field-wide"><button type="submit" class="primary-button">Сохранить задание</button><a class="secondary-button homework-back" href="teacher-homework.html">Отмена</a></div>
+</form><footer class="footer-note">PARRA · Изменения сохраняются в дневнике</footer></div>
 </main>
 </div>
 </body>

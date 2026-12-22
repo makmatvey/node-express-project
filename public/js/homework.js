@@ -11,6 +11,10 @@ function createHomeworkCardHTML(item) {
       </p>
       <p>${escapeHtml(item.text)}</p>
       <a class="text-link" href="${escapeHtml(pageUrl("homework-detail", { id: item.id }))}">Открыть задание</a>
+      ${isTeacherPage ? `<div class="form-actions">
+        <a class="secondary-button" href="${escapeHtml(pageUrl("homework-edit", { id: item.id }))}">Изменить</a>
+        <a class="secondary-button" href="${escapeHtml(pageUrl("homework-delete", { id: item.id }))}">Удалить</a>
+      </div>` : ""}
     </article>`;
 }
 

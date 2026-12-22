@@ -1,4 +1,26 @@
 const path = require("path");
+const { getLessonById } = require("../data/lessons/lessons");
+
+function checkHomework(data) {
+  if (typeof data.title !== "string" || !data.title.trim() || data.title.length > 200 ||
+      typeof data.text !== "string" || !data.text.trim() || data.text.length > 10000) {
+    return "Укажите название (до 200 символов) и текст задания (до 10000 символов)";
+  }
+  const lesson = getLessonById(data.lessonId);
+  if (!lesson || data.classId !== lesson.classId || data.subjectId !== lesson.subjectId ||
+      data.teacherId !== lesson.teacherId || data.lessonDate !== lesson.date) {
+    return "Класс, предмет, учитель и дата должны соответствовать выбранному уроку";
+  }
+  if (typeof data.dueDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.dueDate) ||
+      !Number.isFinite(Date.parse(data.dueDate)) ||
+      new Date(data.dueDate).toISOString().slice(0, 10) !== data.dueDate || data.dueDate < lesson.date) {
+    return "Укажите корректный срок выполнения не раньше даты урока";
+  }
+  if (data.status !== undefined && !["open", "done"].includes(data.status)) {
+    return "Статус задания должен быть open или done";
+  }
+  return "";
+}
 
 const {
   getAllHomework,
@@ -46,6 +68,15 @@ function getHomeworkByIdHandler(request, response) {
 function updateHomeworkHandler(request, response) {
   const id = request.params.id;
   const body = request.body;
+
+  const existing = getHomeworkById(id);
+  if (existing) {
+    const error = checkHomework({ ...existing, ...body });
+    if (error) {
+      response.status(400).json({ ok: false, error });
+      return;
+    }
+  }
 
   const homework = updateHomework(id, body);
 
@@ -127,6 +158,11 @@ function createHomeworkHandler(request, response) {
     return;
   }
 
+  const error = checkHomework(body);
+  if (error) {
+    response.status(400).json({ ok: false, error });
+    return;
+  }
   const homework = addHomework(body);
 
   response.status(201).json({

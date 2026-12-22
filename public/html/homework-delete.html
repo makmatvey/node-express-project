@@ -2,8 +2,8 @@
 <html lang="ru">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#3457ce"><title>Удаление задания — PARRA</title><link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/refresh.css">
-</head>
-<body>
+<script src="/js/app.js" defer></script><script src="/js/homework-manage.js" defer></script></head>
+<body data-role="teacher">
 <a class="skip-link" href="#main-content">К содержимому</a>
 <div class="app-shell">
 <aside class="sidebar">
@@ -47,24 +47,7 @@
 <div class="top-actions"><a class="top-pill" href="pages.html">Все страницы</a><a class="top-pill" href="../index.html">Кабинет ученика</a><a class="secondary-button" href="login.html">Вход</a>
 </div>
 </header>
-<div class="content workspace">
-<div class="page-heading">
-<div>
-<h1>Удаление задания</h1>
-<p class="subtitle">11А · Алгебра</p>
-</div>
-</div>
-<div class="reading-width">
-<section class="panel sheet">
-<h2>Удалить задание № 142–148?</h2>
-<p>Задание со сроком сдачи 12 декабря будет удалено из списка домашних заданий 11А класса.</p>
-<p class="muted">Перед удалением проверь, что выбрано нужное задание.</p>
-<div class="form-actions"><button type="button" class="danger-button">Удалить задание</button><a class="secondary-button" href="teacher-homework.html">Отмена</a>
-</div>
-</section>
-</div>
-<footer class="footer-note">PARRA · <a href="pages.html">Все страницы макета</a> · Пример данных. Формы не сохраняют изменения.</footer>
-</div>
+<div class="content workspace"><div class="page-heading"><div><h1>Удаление задания</h1><p id="pageSubtitle" class="subtitle">Выберите урок и заполните задание.</p></div></div><p id="manageStatus" role="status" aria-live="polite">Загрузка…</p><button id="reloadHomework" class="secondary-button" type="button" hidden>Повторить загрузку</button><section id="deletePanel" class="panel sheet" hidden><h2 id="deleteTitle"></h2><p id="deleteText"></p><p>Задание будет удалено для всего класса.</p><button id="deleteHomework" class="danger-button" type="button">Удалить задание</button> <a class="secondary-button homework-back" href="teacher-homework.html">Отмена</a></section><footer class="footer-note">PARRA · Изменения сохраняются в дневнике</footer></div>
 </main>
 </div>
 </body>

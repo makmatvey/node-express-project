@@ -1,60 +1,159 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Регистрация — PARRA</title><link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/refresh.css">
-</head>
-<body><a class="skip-link" href="#main-content">К содержимому</a>
-<div class="auth-layout">
-<aside class="auth-story"><a class="brand" href="../index.html"><span class="brand-mark"
-            ><svg viewBox="0 0 48 48" aria-hidden="true">
-              <path
-                d="M8 13.5 23.5 5l16 8.2v14.2L24 36.2 8 27.8z"
-                fill="white"
-                opacity=".96"
-              />
-              <path
-                d="M8 13.5 24 22l15.5-8.8v14.2L24 36.2 8 27.8z"
-                fill="#dce5ff"
-              />
-              <path d="M8 13.5 24 22v18L8 31.5z" fill="#fff" />
-              <path d="M24 22 39.5 13.2v14.2L24 36.2z" fill="#e7ebff" />
-              <path d="M8 13.5 23.5 5l16 8.2-15.5 8.8z" fill="#9db3ff" /></svg
-          ></span><span class="brand-copy"><span class="brand-name">PARRA</span><span class="brand-caption">Твоя школа. В одном месте.</span></span></a>
-<h1>Больше ясности в каждом учебном дне.</h1>
-<p>Уроки, домашние задания и результаты — рядом. Открой дневник, повтори тему или подготовься к следующему занятию.</p>
-<p>Для учеников и учителей средней школы № 12, Минск.</p>
-</aside>
-<main class="auth-main" id="main-content">
-<div class="auth-form">
-<h2>Регистрация</h2>
-<p class="muted">Создай свой учебный профиль.</p>
-<form>
-<fieldset>
-<legend class="small">Твоя роль</legend>
-<div class="role-options">
-<label><input type="radio" name="role" value="student" checked>Ученик</label>
-<label><input type="radio" name="role" value="teacher">Учитель</label>
-</div>
-</fieldset>
-<label class="field"><span>Имя и фамилия</span><input type="text" name="fullName"  required autocomplete="name">
-</label>
-<label class="field"><span>Класс ученика</span><input type="text" name="classId"  placeholder="Например, 11А">
-</label>
-<label class="field"><span>Логин</span><input type="text" name="login"  required autocomplete="username">
-</label>
-<label class="field"><span>Пароль</span><input type="password" name="password"  required minlength="8" autocomplete="new-password">
-</label><button type="button" class="primary-button">Создать аккаунт</button>
-</form>
-<p class="muted small section-gap">Уже есть аккаунт? <a class="text-link" href="login.html">Войти</a>
-</p>
-<div class="auth-demo">
-<p class="small muted">Посмотреть демо без входа</p>
-<div class="button-group"><a class="secondary-button" href="../index.html">Я ученик</a><a class="secondary-button" href="teacher.html">Я учитель</a>
-</div>
-<p class="small muted section-gap">Статический макет: вход и регистрация пока не подключены.</p><a class="text-link" href="pages.html">Все страницы</a>
-</div>
-</div>
-</main>
-</div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7f8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111918" />
+    <title>Регистрация — PARRA</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="preload" href="/assets/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/refresh.css" />
+  </head>
+  <body data-role="shared" data-page="register">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/">
+          <img src="/assets/mark.svg" alt="" width="36" height="36" />
+          PARRA
+        </a>
+        <nav aria-label="Основная навигация" class="nav">
+          <a href="/">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#home" /></svg>
+            <span>Главная</span>
+          </a>
+          <a href="/html/diary.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#journal" /></svg>
+            <span>Дневник</span>
+          </a>
+          <a href="/html/homework.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#tasks" /></svg>
+            <span>Домашние задания</span>
+            <span class="compact">Задания</span>
+          </a>
+          <a href="/html/grades.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#grades" /></svg>
+            <span>Мои оценки</span>
+            <span class="compact">Оценки</span>
+          </a>
+          <a href="/html/subjects.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#subjects" /></svg>
+            <span>Предметы</span>
+          </a>
+          <a href="/html/materials.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#library" /></svg>
+            <span>Материалы</span>
+          </a>
+          <button type="button" class="more" popovertarget="mobile-menu">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu" /></svg>
+            Ещё
+          </button>
+        </nav>
+        <nav aria-label="Дополнительно" class="tools">
+          <a href="/html/pages.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#pages" /></svg>
+            <span>Все страницы</span>
+          </a>
+          <a href="/html/teacher.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#switch" /></svg>
+            <span>Кабинет учителя</span>
+          </a>
+          <a href="/html/login.html">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user" /></svg>
+            <span>Вход</span>
+          </a>
+        </nav>
+      </aside>
+      <nav id="mobile-menu" aria-label="Дополнительные разделы" popover>
+        <button type="button" aria-label="Закрыть" popovertarget="mobile-menu">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close" /></svg>
+        </button>
+        <a href="/html/subjects.html">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#subjects" /></svg>
+          <span>Предметы</span>
+        </a>
+        <a href="/html/materials.html">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#library" /></svg>
+          <span>Материалы</span>
+        </a>
+        <a href="/html/pages.html">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#pages" /></svg>
+          <span>Все страницы</span>
+        </a>
+        <a href="/html/teacher.html">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#switch" /></svg>
+          <span>Кабинет учителя</span>
+        </a>
+        <a href="/html/login.html">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user" /></svg>
+          <span>Вход</span>
+        </a>
+      </nav>
+      <div class="main">
+        <header class="topbar">
+          <div class="bar-inner">
+            <a class="brand" href="/">
+              <img src="/assets/mark.svg" alt="" width="36" height="36" />
+              PARRA
+            </a>
+            <div class="school">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#school" /></svg>
+              Средняя школа № 12
+              <span>Минск</span>
+            </div>
+          </div>
+        </header>
+        <main class="content" id="main-content" tabindex="-1">
+          <div class="panel access">
+            <img width="570" height="176" src="/assets/day.svg" alt="" />
+            <h1>Регистрация</h1>
+            <p>Вход по паролю и регистрация пока недоступны. Выберите кабинет для просмотра без пароля.</p>
+            <div class="button-group">
+              <a class="primary-button" href="/">Я ученик</a>
+              <a class="secondary-button" href="teacher.html">Я учитель</a>
+            </div>
+            <details>
+              <summary>Предпросмотр формы</summary>
+              <fieldset disabled class="stack">
+                <fieldset>
+                  <legend class="small">Твоя роль</legend>
+                  <div class="role-options">
+                    <label>
+                      <input type="radio" name="role" value="student" checked />
+                      Ученик
+                    </label>
+                    <label>
+                      <input type="radio" name="role" value="teacher" />
+                      Учитель
+                    </label>
+                  </div>
+                </fieldset>
+                <label class="field">
+                  <span>Имя и фамилия</span>
+                  <input type="text" name="fullName" required autocomplete="name" />
+                </label>
+                <label class="field">
+                  <span>Класс ученика</span>
+                  <input type="text" name="classId" placeholder="Например, 11А" />
+                </label>
+                <label class="field">
+                  <span>Логин</span>
+                  <input type="text" name="login" required autocomplete="username" />
+                </label>
+                <label class="field">
+                  <span>Пароль</span>
+                  <input type="password" name="password" required minlength="8" autocomplete="new-password" />
+                </label>
+                <button type="button" class="primary-button">Создать аккаунт</button>
+              </fieldset>
+            </details>
+            <a class="text-link" href="login.html">Вернуться ко входу</a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
 </html>

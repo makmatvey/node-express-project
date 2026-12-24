@@ -368,5 +368,17 @@
     "dueDate": "2026-12-10",
     "status": "open",
     "materialId": 15
+  },
+  {
+    "id": 31,
+    "classId": 1,
+    "subjectId": 1,
+    "teacherId": 1,
+    "lessonId": 61,
+    "title": "гипотезу римана доказать",
+    "text": "если не выполните два всем!!!",
+    "lessonDate": "2026-12-11",
+    "dueDate": "2026-12-24",
+    "status": "open"
   }
 ]
